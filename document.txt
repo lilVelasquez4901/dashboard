@@ -1,0 +1,7 @@
+Part 2:
+Sequential will run everything 1 by 1 in the order it is presented, as a result taking the longest. 
+800 given first, returns first. 1200 is immediately worked on after and returns second. 
+1500 is worked on last and returns last, all in all taking 3500 ms.
+Parallel runs everything all at once, which will make it the shortest, ending after 1500 ms.
+However, the 800 and 1200 ms functions will return at the exact time of the 1500 ms
+due to the promise returning when they all finish.

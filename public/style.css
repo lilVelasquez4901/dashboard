@@ -1,0 +1,10 @@
+body {
+    background-color: rgb(55, 170, 170);
+} header > p {
+    justify-self: center;
+} .container {
+    display: flex;
+    margin: 5px;
+    padding: 4px;
+    border: black 4px solid;
+}
