@@ -5,3 +5,6 @@ Sequential will run everything 1 by 1 in the order it is presented, as a result 
 Parallel runs everything all at once, which will make it the shortest, ending after 1500 ms.
 However, the 800 and 1200 ms functions will return at the exact time of the 1500 ms
 due to the promise returning when they all finish.
+Part 2.4
+SEQUENTIAL: 3532.50, 3555.84, 3518.25
+PARALLEL: 1502.60, 1506.51, 1515.07

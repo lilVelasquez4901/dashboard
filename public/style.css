@@ -1,5 +1,5 @@
 body {
-    background-color: rgb(55, 170, 170);
+    background: linear-gradient(90deg, rgb(45, 107, 178), rgb(211, 177, 65));
 } header > p {
     justify-self: center;
 } .container {
@@ -7,4 +7,13 @@ body {
     margin: 5px;
     padding: 4px;
     border: black 4px solid;
+    justify-content: left;
+    flex-direction: column;
+    background-color: rgb(118, 72, 72);
+    max-width: 325px;
+    color:white;
+} h1 {
+    justify-self: center;
+} :any-link {
+    color: rgb(52, 214, 214);
 }
