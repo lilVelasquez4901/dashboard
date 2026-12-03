@@ -14,20 +14,18 @@ app.get('/', (req,res)=>{
 })
 
 app.get('/run/seq', async (req, res) => {
-    try {
         const result = await runSeq()
         res.render('finishLine', { mode: 'Sequential', result })
-    } catch (err) {
-        res.status(500).render('error', { message: err.message })
-    }
 })
 app.get('/run/para', async (req, res) => {
-    try {
         const result = await runPara()
         res.render('finishLine', { mode: 'Parallel', result })
-    } catch (err) {
-        res.status(500).render('error', { message: err.message })
-    }
+})
+
+app.use((err, req, res, next)=> {
+    console.log(err)
+    if (res.HeadersSent) return next(err)
+    res.status(500).render('error', { message: err.message })
 })
 
 app.listen(5000, ()=> console.log("Server started on http://localhost:5000"))

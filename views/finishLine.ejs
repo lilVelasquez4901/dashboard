@@ -1,30 +1,21 @@
 <%- include('partials/header') %>
 <h1><%= mode %> run complete</h1>
-<!-- Create else if functions for these results below if one of them errors -->
-<div class="container">
-    <h3>Calendar</h3>
-    <ul>
-        <% result.calender.forEach(item => { %>
-            <li><%= item %></li>
-        <% }) %>
-    </ul>
-</div>
-<div class="container">
-    <h3>Confirm</h3>
-    <ul>
-        <% result.confirm.forEach(item => { %>
-            <li><%= item %></li>
-        <% }) %>
-    </ul>
-</div>
-<div class="container">
-    <h3>Dues</h3>
-    <ul>
-        <% result.dues.forEach(item => { %>
-            <li><%= item %></li>
-        <% }) %>
-    </ul>
-</div>
+
+<% [['Calendar', result.calender], ['Confirm', result.confirm], ['Dues', result.dues]].forEach(([label, r]) => { %>
+    <div class="container">
+        <h3><%= label %></h3>
+        <% if (r.ok) { %>
+            <ul>
+                <% r.data.forEach(item => { %>
+                    <li><%= item %></li>
+                <% }) %>
+            </ul>
+        <% } else { %>
+            <p class="unavailable">Unavailable: <%= r.error %></p>
+        <% } %>
+    </div>
+<% }) %>
+
     <h1>Total time: <%= result.time.toFixed(2) %> ms</h1>
     <a href="/">Back home</a>
 <%- include('partials/footer') %>
